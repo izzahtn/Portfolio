@@ -284,7 +284,7 @@ export const projects: Project[] = [
     category: "Competitive Robotics & Autonomous Systems",
     timeline: "Sep 2021 – June 2025",
     role: "Lead Designer & Builder",
-    summary: "Spearheaded mechanical design, physical build, and autonomous C++ programming for competition robots over four seasons, earning 51 awards including CT State Champion and VEX World Championship Finalist.",
+    summary: "Took part in mechanical design, physical build, and autonomous C++ programming for competition robots over four seasons, earning 51 awards including CT State Champion and VEX World Championship Finalist.",
     has3dModel: false,
     tags: ["Robotics", "C++", "CAD Modeling", "Mechanism Design", "51 Awards", "Odometry"],
     specs: [
@@ -299,7 +299,7 @@ export const projects: Project[] = [
       {
         title: "01. Competition Engineering & Design Rigor",
         subtitle: "Managing design iterations from hand-drawn schematics to high-performance hardware",
-        content: "Led the mechanical design and physical assembly of multiple generations of competition robots. Every mechanism was developed through rigorous hand-drawn engineering sketches, CAD modeling, and continuous testing to comply with strict VEX volumetric size boxes and pneumatic rules.",
+        content: "Contributed to the mechanical design and physical assembly of multiple generations of competition robots. Every mechanism was developed through rigorous hand-drawn engineering sketches, CAD modeling, and continuous testing to comply with strict VEX volumetric size boxes and pneumatic rules.",
         bulletPoints: [
           "Designed multi-stage intake rollers with custom polyurethane gearing for rapid object acquisition.",
           "Engineered pneumatic indexers with pressure regulators to maximize piston actuations per air tank charge.",

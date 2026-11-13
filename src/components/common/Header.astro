@@ -121,21 +121,29 @@ const currentPath = Astro.url.pathname;
     });
   }
 
-  // Font toggle logic
+  // Font toggle logic (Cycles DynaPuff Regular -> Fredoka Slim -> Lora Serif)
   const fontBtn = document.getElementById('font-toggle-btn');
   const fontLabel = document.getElementById('current-font-label');
   const mobileFontBtn = document.getElementById('mobile-font-toggle-btn');
   const mobileFontLabel = document.getElementById('mobile-font-label');
 
+  const fontOrder = ['dynapuff', 'fredoka', 'lora'];
+  const fontLabels: Record<string, { short: string; full: string }> = {
+    dynapuff: { short: 'DYNAPUFF', full: 'DynaPuff (Light 400)' },
+    fredoka: { short: 'FREDOKA', full: 'Fredoka (Slim Rounded)' },
+    lora: { short: 'LORA', full: 'Lora (Classic Serif)' },
+  };
+
   function updateFontLabels(font: string) {
-    const isDyna = font === 'dynapuff';
-    if (fontLabel) fontLabel.textContent = isDyna ? 'DYNAPUFF' : 'LORA';
-    if (mobileFontLabel) mobileFontLabel.textContent = isDyna ? 'DynaPuff' : 'Lora (Serif)';
+    const config = fontLabels[font] || fontLabels.dynapuff;
+    if (fontLabel) fontLabel.textContent = config.short;
+    if (mobileFontLabel) mobileFontLabel.textContent = config.full;
   }
 
   function toggleFont() {
     const current = document.documentElement.getAttribute('data-font') || 'dynapuff';
-    const next = current === 'dynapuff' ? 'lora' : 'dynapuff';
+    const currentIndex = fontOrder.indexOf(current);
+    const next = fontOrder[(currentIndex + 1) % fontOrder.length];
     document.documentElement.setAttribute('data-font', next);
     try {
       localStorage.setItem('portfolio-font', next);

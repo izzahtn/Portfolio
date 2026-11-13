@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DynaPuff:wght@400;500;600;700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Story+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DynaPuff:wght@400;500;600;700&family=Fredoka:wght@300;400;500;600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Story+Script&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -89,6 +89,44 @@ body {
 /* Dynamic Font Overrides */
 html[data-font="dynapuff"] {
   --font-heading: 'DynaPuff', cursive, sans-serif;
+}
+
+/* Slim down DynaPuff: force regular weight (400) and smooth antialiasing instead of heavy bold (700) */
+html[data-font="dynapuff"] .font-lora,
+html[data-font="dynapuff"] .font-editorial,
+html[data-font="dynapuff"] .font-editorial-garamond,
+html[data-font="dynapuff"] .font-cormorant,
+html[data-font="dynapuff"] .font-display,
+html[data-font="dynapuff"] .font-dynapuff,
+html[data-font="dynapuff"] h1,
+html[data-font="dynapuff"] h2,
+html[data-font="dynapuff"] h3,
+html[data-font="dynapuff"] h4 {
+  font-weight: 400 !important;
+  font-variation-settings: 'wght' 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.015em;
+}
+
+html[data-font="fredoka"] {
+  --font-heading: 'Fredoka', 'Figtree', sans-serif;
+}
+
+/* Fredoka: slim, lightweight modern rounded font */
+html[data-font="fredoka"] .font-lora,
+html[data-font="fredoka"] .font-editorial,
+html[data-font="fredoka"] .font-editorial-garamond,
+html[data-font="fredoka"] .font-cormorant,
+html[data-font="fredoka"] .font-display,
+html[data-font="fredoka"] h1,
+html[data-font="fredoka"] h2,
+html[data-font="fredoka"] h3,
+html[data-font="fredoka"] h4 {
+  font-weight: 400 !important;
+  font-variation-settings: 'wght' 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html[data-font="lora"] {
