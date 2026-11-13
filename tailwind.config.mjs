@@ -25,15 +25,16 @@ export default {
         }
       },
       fontFamily: {
-        lora: ['Lora', 'Georgia', 'serif'],
+        dynapuff: ['DynaPuff', 'cursive', 'sans-serif'],
+        lora: ['var(--font-heading, DynaPuff)', 'Lora', 'Georgia', 'serif'],
         story: ['"Story Script"', 'cursive'],
         script: ['"Story Script"', 'cursive'],
         sans: ['Figtree', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         figtree: ['Figtree', 'sans-serif'],
-        cormorant: ['Lora', '"Cormorant Garamond"', 'serif'],
+        cormorant: ['var(--font-heading, DynaPuff)', 'Lora', '"Cormorant Garamond"', 'serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
-        display: ['Lora', '"Story Script"', 'serif'],
-        serif: ['Lora', '"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
+        display: ['var(--font-heading, DynaPuff)', 'DynaPuff', 'Lora', 'serif'],
+        serif: ['var(--font-heading, DynaPuff)', 'Lora', '"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
       },
       backgroundImage: {
         'blueprint-grid': "radial-gradient(circle, var(--grid-dot) 1px, transparent 1px)",

@@ -41,8 +41,20 @@ const currentPath = Astro.url.pathname;
       })}
     </nav>
 
-    <!-- Right Controls: Theme Switcher + Resume Quick Link -->
-    <div class="flex items-center gap-3">
+    <!-- Right Controls: Font Switcher + Theme Switcher + Resume Quick Link -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Font Switcher: DynaPuff / Lora -->
+      <button
+        id="font-toggle-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border border-theme-border bg-theme-surface hover:bg-theme-surface-hover text-theme-text transition-colors select-none cursor-pointer"
+        title="Toggle font between DynaPuff and Lora"
+        aria-label="Toggle font"
+      >
+        <span class="text-[11px] font-bold text-theme-rose font-dynapuff">Aa</span>
+        <span id="current-font-label" class="hidden sm:inline text-[11px]">DYNAPUFF</span>
+      </button>
+
       <ThemeSwitcher />
       
       <a
@@ -81,6 +93,14 @@ const currentPath = Astro.url.pathname;
         {item.label}
       </a>
     ))}
+    <button
+      id="mobile-font-toggle-btn"
+      type="button"
+      class="w-full text-left px-3 py-2 rounded-md border border-theme-border/50 text-theme-text hover:border-theme-rose flex items-center justify-between text-xs font-mono"
+    >
+      <span>Display Font:</span>
+      <span id="mobile-font-label" class="font-bold text-theme-rose">DynaPuff</span>
+    </button>
     <a
       href={siteConfig.resumeUrl}
       target="_blank"
@@ -100,4 +120,32 @@ const currentPath = Astro.url.pathname;
       mobileMenu.classList.toggle('hidden');
     });
   }
+
+  // Font toggle logic
+  const fontBtn = document.getElementById('font-toggle-btn');
+  const fontLabel = document.getElementById('current-font-label');
+  const mobileFontBtn = document.getElementById('mobile-font-toggle-btn');
+  const mobileFontLabel = document.getElementById('mobile-font-label');
+
+  function updateFontLabels(font: string) {
+    const isDyna = font === 'dynapuff';
+    if (fontLabel) fontLabel.textContent = isDyna ? 'DYNAPUFF' : 'LORA';
+    if (mobileFontLabel) mobileFontLabel.textContent = isDyna ? 'DynaPuff' : 'Lora (Serif)';
+  }
+
+  function toggleFont() {
+    const current = document.documentElement.getAttribute('data-font') || 'dynapuff';
+    const next = current === 'dynapuff' ? 'lora' : 'dynapuff';
+    document.documentElement.setAttribute('data-font', next);
+    try {
+      localStorage.setItem('portfolio-font', next);
+    } catch (e) {}
+    updateFontLabels(next);
+  }
+
+  const initialFont = document.documentElement.getAttribute('data-font') || 'dynapuff';
+  updateFontLabels(initialFont);
+
+  if (fontBtn) fontBtn.addEventListener('click', toggleFont);
+  if (mobileFontBtn) mobileFontBtn.addEventListener('click', toggleFont);
 </script>
