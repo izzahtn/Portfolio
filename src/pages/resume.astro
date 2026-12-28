@@ -5,7 +5,7 @@ import { siteConfig } from '../config/site';
 
 <BaseLayout
   title="Resume | Izzah Nishad"
-  description="Izzah Nishad's professional mechanical engineering resume, education, and technical experience."
+  description="Izzah Nishad's mechanical and aerospace engineering resume, education, technical experience, honors, skills, and projects."
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     
@@ -16,7 +16,16 @@ import { siteConfig } from '../config/site';
         <span class="font-bold text-theme-text uppercase">OFFICIAL RESUME // IZZAH NISHAD</span>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <a
+          href={siteConfig.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex px-3 py-2 bg-theme-bg border border-theme-border hover:border-theme-rose hover:text-theme-rose text-theme-text transition-colors text-xs"
+        >
+          VIEW PDF ↗
+        </a>
+
         <a
           href={siteConfig.resumeUrl}
           target="_blank"
@@ -29,83 +38,77 @@ import { siteConfig } from '../config/site';
 
         <button
           onclick="window.print()"
-          class="hidden sm:inline-flex px-3 py-2 bg-theme-bg border border-theme-border hover:border-theme-text text-theme-text transition-colors text-xs"
+          class="hidden sm:inline-flex px-3 py-2 bg-theme-bg border border-theme-border hover:border-theme-text text-theme-text transition-colors text-xs cursor-pointer"
         >
           PRINT
         </button>
       </div>
     </div>
 
-    <!-- Paper-Style Clean Resume Container -->
-    <div class="p-6 sm:p-8 bg-theme-surface border border-theme-border shadow-2xl space-y-6 font-sans text-sm text-theme-text print:border-none print:shadow-none">
+    <!-- Clean Resume Sheet matching Izzah_Nishad_Resume (2).pdf verbatim -->
+    <div class="p-6 sm:p-10 bg-theme-surface border border-theme-border shadow-2xl space-y-5 font-sans text-sm text-theme-text print:border-none print:shadow-none">
       
-      <!-- Resume Header -->
-      <div class="border-b-2 border-theme-text pb-6 text-center space-y-2">
-        <h1 class="text-3xl sm:text-4xl font-bold font-display text-theme-text tracking-tight uppercase">
+      <!-- Header -->
+      <div class="pb-3 border-b-4 border-double border-theme-text text-center space-y-1.5">
+        <h1 class="text-3xl sm:text-4xl font-bold font-display text-theme-text tracking-tight">
           {siteConfig.name}
         </h1>
-        <div class="font-mono text-xs text-theme-text-muted flex flex-wrap justify-center gap-3">
+        <div class="font-mono text-xs text-theme-text-muted flex flex-wrap justify-center gap-x-2 gap-y-1">
           <span>{siteConfig.phone}</span>
-          <span>•</span>
+          <span>|</span>
           <a href={`mailto:${siteConfig.email}`} class="hover:text-theme-rose underline">{siteConfig.email}</a>
-          <span>•</span>
-          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-theme-rose underline">linkedin.com/in/izzah-nishad</a>
-          <span>•</span>
-          <a href="https://izzahtn.onrender.com/" target="_blank" rel="noopener noreferrer" class="hover:text-theme-rose underline">izzahtn.onrender.com</a>
-          <span>•</span>
+          <span>|</span>
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-theme-rose underline">linkedin.com/in/izzah-nishad/</a>
+          <span>|</span>
+          <a href="https://izzahtn.onrender.com/" target="_blank" rel="noopener noreferrer" class="hover:text-theme-rose underline">https://izzahtn.onrender.com/</a>
+          <span>|</span>
           <span>U.S. Citizen</span>
         </div>
       </div>
 
-      <!-- Education Section -->
-      <div class="space-y-3">
+      <!-- Education -->
+      <div class="space-y-2">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
           EDUCATION
         </h2>
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm">
           <div>
-            <span class="font-bold text-base">Cornell University</span>, Ithaca, NY
-            <div class="text-theme-text-muted">Mechanical and Aerospace Engineering, Bachelor of Science</div>
+            <div><strong class="font-bold text-theme-text">Cornell University</strong>, Ithaca, NY</div>
+            <div class="italic text-theme-text-muted">Mechanical and Aerospace Engineering, Bachelor of Science</div>
           </div>
-          <div class="sm:text-right font-mono text-xs text-theme-text-muted">
-            <div>Aug. 2025 – Dec. 2028</div>
-            <div class="text-[11px] text-theme-text-faint">Class of 2029 (Early Graduation)</div>
-            <div class="font-semibold text-theme-text">GPA: 3.032</div>
+          <div class="sm:text-right text-xs text-theme-text-muted">
+            <div class="italic">Aug. 2025 – Dec 2028</div>
+            <div class="font-medium text-theme-text">GPA: 3.032</div>
           </div>
         </div>
       </div>
 
-      <!-- Relevant Coursework -->
+      <!-- Relevant Courses (exact comma-separated format from updated PDF) -->
       <div class="space-y-2">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
           RELEVANT COURSES
         </h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-1.5 text-xs text-theme-text-muted">
-          <span>• Kinematics</span>
-          <span>• Electricity and Magnetism</span>
-          <span>• Lasers and Photonics</span>
-          <span>• Statics and Mechanics</span>
-          <span>• Differential Equations</span>
-          <span>• Dynamics</span>
-          <span>• Linear Algebra</span>
-          <span>• Thermodynamics</span>
-        </div>
+        <p class="text-xs text-theme-text-muted leading-relaxed">
+          Kinematics, Electricity and Magnetism, Lasers and Photonics, Statics and Mechanics, Differential Equations, Dynamics, Linear Algebra, Thermodynamics
+        </p>
       </div>
 
       <!-- Technical Experiences -->
-      <div class="space-y-6">
+      <div class="space-y-5">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
           TECHNICAL EXPERIENCES
         </h2>
 
-        <!-- Role 1: Cornell Baja -->
-        <div class="space-y-2">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+        <!-- Cornell Baja Racing -->
+        <div class="space-y-1.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm">
             <div>
-              <span class="font-bold text-base">Cornell Baja Racing</span> — <span class="italic text-theme-text-muted">Mechanical Design and Fabrication Engineer</span>
+              <div class="font-bold text-theme-text">Cornell Baja Racing</div>
+              <div class="italic text-theme-text-muted">Mechanical Design and Fabrication Engineer</div>
             </div>
-            <div class="sm:text-right font-mono text-xs text-theme-text-muted">
-              Nov. 2025 – Present | Ithaca, NY
+            <div class="sm:text-right text-xs italic text-theme-text-muted">
+              <div>Nov. 2025 – Present</div>
+              <div>Ithaca, NY</div>
             </div>
           </div>
           <ul class="list-disc list-outside pl-5 space-y-1 text-xs text-theme-text-muted leading-relaxed">
@@ -117,14 +120,16 @@ import { siteConfig } from '../config/site';
           </ul>
         </div>
 
-        <!-- Role 2: Danbury Grassroots -->
-        <div class="space-y-2">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+        <!-- Danbury Grassroots Academy -->
+        <div class="space-y-1.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm">
             <div>
-              <span class="font-bold text-base">Danbury Grassroots Academy</span> — <span class="italic text-theme-text-muted">Lead Robotics Teacher</span>
+              <div class="font-bold text-theme-text">Danbury Grassroots Academy</div>
+              <div class="italic text-theme-text-muted">Lead Robotics Teacher</div>
             </div>
-            <div class="sm:text-right font-mono text-xs text-theme-text-muted">
-              Jan. 2025 – Aug. 2025 | Danbury, CT
+            <div class="sm:text-right text-xs italic text-theme-text-muted">
+              <div>Jan. 2025 – Aug. 2025</div>
+              <div>Danbury, CT</div>
             </div>
           </div>
           <ul class="list-disc list-outside pl-5 space-y-1 text-xs text-theme-text-muted leading-relaxed">
@@ -136,14 +141,16 @@ import { siteConfig } from '../config/site';
           </ul>
         </div>
 
-        <!-- Role 3: Danbury Robotics -->
-        <div class="space-y-2">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+        <!-- Danbury Robotics -->
+        <div class="space-y-1.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm">
             <div>
-              <span class="font-bold text-base">Danbury Robotics</span> — <span class="italic text-theme-text-muted">Lead Designer & Builder</span>
+              <div class="font-bold text-theme-text">Danbury Robotics</div>
+              <div class="italic text-theme-text-muted">Lead Designer & Builder</div>
             </div>
-            <div class="sm:text-right font-mono text-xs text-theme-text-muted">
-              Sep. 2021 – June 2025 | Danbury, CT
+            <div class="sm:text-right text-xs italic text-theme-text-muted">
+              <div>Sep. 2021 – June 2025</div>
+              <div>Danbury, CT</div>
             </div>
           </div>
           <ul class="list-disc list-outside pl-5 space-y-1 text-xs text-theme-text-muted leading-relaxed">
@@ -160,34 +167,34 @@ import { siteConfig } from '../config/site';
       <!-- Honors -->
       <div class="space-y-2">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
-          HONORS & RECOGNITION
+          HONORS
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-1.5 text-xs text-theme-text-muted">
-          <span>• CT Scholastic Silver Key (Jan 2024)</span>
-          <span>• Artist On the Rise, Best in Show, Brookfield, CT (Mar 2025)</span>
-          <span>• WAVE@WPI Champion, Danbury Robotics (Dec 2024)</span>
-          <span>• Connecticut State Champion, Danbury Robotics (Feb 2025)</span>
-          <span>• VEX Division Champion, Danbury Robotics (May 2025)</span>
-          <span>• VEX Robotics World Finalist, Danbury Robotics (May 2025)</span>
-        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 list-disc list-inside text-xs text-theme-text-muted">
+          <li>CT Scholastic Silver Key (Jan 2024)</li>
+          <li>Artist On the Rise, Best in Show, <span class="italic">Brookfield, CT</span> (Mar 2025)</li>
+          <li>WAVE@WPI Champion, <span class="italic">Danbury Robotics</span> (Dec 2024)</li>
+          <li>Connecticut State Champion, <span class="italic">Danbury Robotics</span> (Feb 2025)</li>
+          <li>VEX Division Champion, <span class="italic">Danbury Robotics</span> (May 2025)</li>
+          <li>VEX Robotics World Finalist, <span class="italic">Danbury Robotics</span> (May 2025)</li>
+        </ul>
       </div>
 
       <!-- Skills -->
-      <div class="space-y-2 pt-1">
+      <div class="space-y-2">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
           SKILLS
         </h2>
-        <p class="text-xs text-theme-text-muted">
+        <p class="text-xs text-theme-text-muted leading-relaxed">
           SolidWorks, Fusion, MATLAB, Ansys, CNC Machining, Manual Machining, Java, Python, Welding (beginner)
         </p>
       </div>
 
       <!-- Projects -->
-      <div class="space-y-2 pt-1">
+      <div class="space-y-2">
         <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-theme-rose border-b border-theme-border pb-1">
           PROJECTS
         </h2>
-        <p class="text-xs text-theme-text-muted">
+        <p class="text-xs text-theme-text-muted leading-relaxed">
           Nitrogen Laser Pulse Amplifier, Hydraulic Brake Lines, Rear Suspension Control Arms, Desk Robot
         </p>
       </div>
