@@ -35,7 +35,7 @@ export const siteConfig: SiteConfig = {
   email: "izzahtn@gmail.com",
   phone: "(203) 503-7407",
   linkedin: "https://www.linkedin.com/in/izzah-nishad/",
-  resumeUrl: "/docs/Izzah_Nishad_Resume.pdf",
+  resumeUrl: "/docs/Izzah_Nishad_Resume%20(2).pdf",
   tagline: "Mechanical engineering student at Cornell University ('29). Exploring the dialogue between kinematic systems, structural analysis, and physical craftsmanship.",
   bio: "Second-year Mechanical Engineering student at Cornell University ('29). Currently designing suspension linkages for Cornell Baja Racing (previously on Brakes subteam), building pulsed power optoelectronics in applied physics, and creating award-winning fine art, woodworking, and handcrafted jewelry.",
   nav: [
