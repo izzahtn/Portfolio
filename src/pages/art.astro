@@ -79,18 +79,14 @@ import { artItems, artCategories } from '../data/art';
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="art-grid">
       {artItems.map((item, idx) => (
         <article
-          class={`art-card relative group hover:scale-[1.02] ${idx % 2 === 0 ? 'hover:rotate-1 shape-sculptural' : 'hover:-rotate-1 shape-sculptural-alt'} border border-theme-border bg-theme-surface p-4 sm:p-5 transition-all duration-300 shadow-md cursor-pointer`}
+          class={`art-card relative group hover:scale-[1.02] ${idx % 2 === 0 ? 'hover:rotate-1' : 'hover:-rotate-1'} rounded-2xl border border-theme-border bg-theme-surface p-4 sm:p-5 transition-all duration-300 shadow-md cursor-pointer`}
           data-category={item.category}
           data-item={JSON.stringify(item)}
         >
-          <!-- Corner diamond accent -->
-          <span class="corner-diamond-tl"></span>
-          <span class="corner-diamond-br"></span>
-
           <div class="space-y-4 flex flex-col h-full justify-between">
             <!-- Artwork Image Display -->
             <div
-              class="relative w-full aspect-[4/3] rounded-xl overflow-hidden flex flex-col justify-end select-none text-white border border-theme-border/50 bg-theme-surface-elevated"
+              class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden flex flex-col justify-end select-none text-white border border-theme-border/50 bg-theme-surface-elevated"
             >
               {item.imageUrl ? (
                 <img
@@ -164,8 +160,8 @@ import { artItems, artCategories } from '../data/art';
 
     <!-- Interactive Lightbox & Spotlight Modal -->
     <div id="art-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
-      <div class="relative w-full max-w-3xl matting-frame shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div class="matting-frame-inner p-6 sm:p-8 space-y-6 bg-theme-surface">
+      <div class="relative w-full max-w-3xl matting-frame rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="matting-frame-inner rounded-2xl p-6 sm:p-8 space-y-6 bg-theme-surface">
           <!-- Top Toolbar: Random Roll + Close -->
           <div class="flex items-center justify-between gap-3 border-b border-theme-border/70 pb-3">
             <button
@@ -180,7 +176,7 @@ import { artItems, artCategories } from '../data/art';
             </button>
           </div>
 
-          <div id="modal-image-container" class="w-full max-h-[60vh] rounded-xl overflow-hidden border border-theme-border flex items-center justify-center relative bg-black/40">
+          <div id="modal-image-container" class="w-full max-h-[60vh] rounded-2xl overflow-hidden border border-theme-border flex items-center justify-center relative bg-black/40">
             <img id="modal-img-elem" src="" alt="" class="w-full h-auto max-h-[60vh] object-contain hidden" />
             <div id="modal-fallback" class="p-12 text-center text-white hidden">
               <div id="modal-preview-text" class="font-cormorant text-2xl sm:text-3xl font-bold"></div>
@@ -197,7 +193,7 @@ import { artItems, artCategories } from '../data/art';
             </div>
 
             <!-- Artist Backstory & Fun Fact Callout Box -->
-            <div id="modal-funfact-container" class="hidden p-4 rounded-xl bg-theme-copper/10 border border-theme-copper/35 text-xs font-figtree flex items-start gap-3 shadow-xs">
+            <div id="modal-funfact-container" class="hidden p-4 rounded-2xl bg-theme-copper/10 border border-theme-copper/35 text-xs font-figtree flex items-start gap-3 shadow-xs">
               <span class="text-lg select-none">💡</span>
               <div class="space-y-1">
                 <span class="text-[10px] font-mono uppercase tracking-wider font-bold text-theme-copper block">Artist Backstory</span>
@@ -205,11 +201,11 @@ import { artItems, artCategories } from '../data/art';
               </div>
             </div>
 
-            <div id="modal-award" class="hidden p-3 rounded-md bg-theme-rose/10 border border-theme-rose/40 text-theme-rose font-figtree text-xs font-semibold"></div>
+            <div id="modal-award" class="hidden p-3 rounded-2xl bg-theme-rose/10 border border-theme-rose/40 text-theme-rose font-figtree text-xs font-semibold"></div>
 
             <p id="modal-desc" class="text-sm text-theme-text-muted leading-relaxed font-figtree"></p>
 
-            <div class="grid grid-cols-2 gap-4 p-4 bg-theme-bg border border-theme-border font-figtree text-xs rounded-sm">
+            <div class="grid grid-cols-2 gap-4 p-4 bg-theme-bg border border-theme-border font-figtree text-xs rounded-2xl">
               <div>
                 <span class="text-theme-text-faint uppercase text-[10px] block font-mono">Medium</span>
                 <span id="modal-medium" class="text-theme-text font-medium block"></span>

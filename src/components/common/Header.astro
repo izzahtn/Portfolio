@@ -43,17 +43,54 @@ const currentPath = Astro.url.pathname;
 
     <!-- Right Controls: Font Switcher + Theme Switcher + Resume Quick Link -->
     <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Font Switcher: DynaPuff / Lora -->
-      <button
-        id="font-toggle-btn"
-        type="button"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border border-theme-border bg-theme-surface hover:bg-theme-surface-hover text-theme-text transition-colors select-none cursor-pointer"
-        title="Toggle font between DynaPuff and Lora"
-        aria-label="Toggle font"
-      >
-        <span class="text-[11px] font-bold text-theme-rose font-dynapuff">Aa</span>
-        <span id="current-font-label" class="hidden sm:inline text-[11px]">DYNAPUFF</span>
-      </button>
+      <!-- Font Switcher Dropdown: Artistic Display Fonts -->
+      <div class="relative inline-block text-left font-switcher-widget">
+        <button
+          id="font-toggle-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border border-theme-border bg-theme-surface hover:bg-theme-surface-hover text-theme-text transition-colors select-none cursor-pointer"
+          aria-expanded="false"
+          aria-haspopup="true"
+          title="Choose display font"
+        >
+          <span class="text-sm leading-none text-theme-rose font-lora">Aa</span>
+          <span id="current-font-label" class="hidden sm:inline text-[11px]">FRAUNCES</span>
+          <svg class="w-3 h-3 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          id="font-dropdown-menu"
+          class="hidden absolute right-0 mt-1.5 w-64 origin-top-right border border-theme-border bg-theme-surface shadow-2xl z-50 p-1 divide-y divide-theme-border text-xs"
+        >
+          <div class="px-2 py-1.5 text-[10px] font-mono text-theme-text-faint uppercase tracking-wider">
+            Select Display Font
+          </div>
+          <div class="py-1">
+            {[
+              { id: 'fraunces', name: 'Fraunces', desc: 'Soft, wonky art-book serif (current)', previewClass: 'font-fraunces' },
+              { id: 'bricolage', name: 'Bricolage Grotesque', desc: 'Quirky indie-zine grotesque', previewClass: 'font-bricolage' },
+              { id: 'playpen', name: 'Playpen Sans', desc: 'Bouncy hand-drawn sketchbook', previewClass: 'font-playpen' },
+              { id: 'elsie', name: 'Elsie Swash Caps', desc: 'Whimsical storybook swash serif', previewClass: 'font-elsie' },
+              { id: 'mali', name: 'Mali', desc: 'Cheerful, clean handwritten feel', previewClass: 'font-mali' },
+            ].map((f) => (
+              <button
+                type="button"
+                data-font-id={f.id}
+                class="font-option w-full text-left px-2.5 py-2 hover:bg-theme-surface-hover flex flex-col gap-0.5 transition-colors group cursor-pointer"
+              >
+                <span class={`text-base font-normal text-theme-text group-hover:text-theme-rose transition-colors ${f.previewClass}`}>
+                  {f.name}
+                </span>
+                <span class="text-[10px] font-mono text-theme-text-muted">
+                  {f.desc}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <ThemeSwitcher />
       
@@ -99,7 +136,7 @@ const currentPath = Astro.url.pathname;
       class="w-full text-left px-3 py-2 rounded-md border border-theme-border/50 text-theme-text hover:border-theme-rose flex items-center justify-between text-xs font-mono"
     >
       <span>Display Font:</span>
-      <span id="mobile-font-label" class="font-bold text-theme-rose">DynaPuff</span>
+      <span id="mobile-font-label" class="font-bold text-theme-rose">Fraunces (Art Serif)</span>
     </button>
     <a
       href={siteConfig.resumeUrl}
@@ -121,39 +158,71 @@ const currentPath = Astro.url.pathname;
     });
   }
 
-  // Font toggle logic (Cycles DynaPuff Regular -> Fredoka Slim -> Lora Serif)
+  // Font switcher dropdown logic
   const fontBtn = document.getElementById('font-toggle-btn');
+  const fontDropdown = document.getElementById('font-dropdown-menu');
   const fontLabel = document.getElementById('current-font-label');
+  const fontOptions = document.querySelectorAll('.font-option');
   const mobileFontBtn = document.getElementById('mobile-font-toggle-btn');
   const mobileFontLabel = document.getElementById('mobile-font-label');
 
-  const fontOrder = ['dynapuff', 'fredoka', 'lora'];
+  const fontOrder = ['fraunces', 'bricolage', 'playpen', 'elsie', 'mali'];
   const fontLabels: Record<string, { short: string; full: string }> = {
-    dynapuff: { short: 'DYNAPUFF', full: 'DynaPuff (Light 400)' },
-    fredoka: { short: 'FREDOKA', full: 'Fredoka (Slim Rounded)' },
-    lora: { short: 'LORA', full: 'Lora (Classic Serif)' },
+    fraunces: { short: 'FRAUNCES', full: 'Fraunces (Art Serif)' },
+    bricolage: { short: 'BRICOLAGE', full: 'Bricolage Grotesque (Quirky)' },
+    playpen: { short: 'PLAYPEN', full: 'Playpen Sans (Hand-drawn)' },
+    elsie: { short: 'ELSIE', full: 'Elsie Swash Caps (Storybook)' },
+    mali: { short: 'MALI', full: 'Mali (Handwritten)' },
   };
 
-  function updateFontLabels(font: string) {
-    const config = fontLabels[font] || fontLabels.dynapuff;
+  function applyFont(font: string) {
+    const valid = fontLabels[font] ? font : 'fraunces';
+    document.documentElement.setAttribute('data-font', valid);
+    try {
+      localStorage.setItem('portfolio-font-v3', valid);
+    } catch (e) {}
+    const config = fontLabels[valid];
     if (fontLabel) fontLabel.textContent = config.short;
     if (mobileFontLabel) mobileFontLabel.textContent = config.full;
+    fontOptions.forEach((opt) => {
+      const id = (opt as HTMLElement).dataset.fontId;
+      opt.classList.toggle('bg-theme-surface-elevated', id === valid);
+    });
   }
 
-  function toggleFont() {
-    const current = document.documentElement.getAttribute('data-font') || 'dynapuff';
-    const currentIndex = fontOrder.indexOf(current);
-    const next = fontOrder[(currentIndex + 1) % fontOrder.length];
-    document.documentElement.setAttribute('data-font', next);
-    try {
-      localStorage.setItem('portfolio-font', next);
-    } catch (e) {}
-    updateFontLabels(next);
+  const initialFont = document.documentElement.getAttribute('data-font') || 'fraunces';
+  applyFont(initialFont);
+
+  if (fontBtn && fontDropdown) {
+    fontBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !fontDropdown.classList.contains('hidden');
+      fontDropdown.classList.toggle('hidden', isOpen);
+      fontBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    fontOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const id = (opt as HTMLElement).dataset.fontId || 'fraunces';
+        applyFont(id);
+        fontDropdown.classList.add('hidden');
+        fontBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!fontDropdown.contains(e.target as Node) && !fontBtn.contains(e.target as Node)) {
+        fontDropdown.classList.add('hidden');
+        fontBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
-  const initialFont = document.documentElement.getAttribute('data-font') || 'dynapuff';
-  updateFontLabels(initialFont);
-
-  if (fontBtn) fontBtn.addEventListener('click', toggleFont);
-  if (mobileFontBtn) mobileFontBtn.addEventListener('click', toggleFont);
+  if (mobileFontBtn) {
+    mobileFontBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-font') || 'fraunces';
+      const next = fontOrder[(fontOrder.indexOf(current) + 1) % fontOrder.length];
+      applyFont(next);
+    });
+  }
 </script>

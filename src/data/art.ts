@@ -23,7 +23,7 @@ export const artCategories = [
 export const artItems: ArtItem[] = [
   {
     id: "best-in-show-watercolor",
-    title: "Watercolor Staircase Portrait",
+    title: "Spaced Out",
     category: "Fine Art & Painting",
     year: "2024",
     medium: "Watercolor & Mixed Media on Heavy Archival Cold-Press Paper",
@@ -51,7 +51,7 @@ export const artItems: ArtItem[] = [
   },
   {
     id: "summer-still-life-study",
-    title: "Summer Still Life with Doves & Balance Scale",
+    title: "Art and Balance Still Life",
     category: "Fine Art & Painting",
     year: "2024",
     medium: "Acrylic & Oil on Canvas",
@@ -64,7 +64,7 @@ export const artItems: ArtItem[] = [
   },
   {
     id: "kill-the-pen-study-2",
-    title: "Kill the Pen (Study II)",
+    title: "Kill the Pen",
     category: "Drawing & Technical Ink",
     year: "2024",
     medium: "Archival Technical Pen & Micro-Point Ink on Paper",
@@ -95,7 +95,7 @@ export const artItems: ArtItem[] = [
     year: "2025",
     medium: "Acrylic on Canvas",
     dimensions: "Studio Scale",
-    description: "Examining familial and generational economic dynamics: multi-generational hands reaching for and grasping a single one-dollar bill against a vivid ultramarine backdrop.",
+    description: "Intended to be a representation of the way the economy values money, depicting multi-generational hands reaching for and grasping a single one-dollar bill.",
     funFact: "The inspiration for the hands on money was my little cousin constantly reaching out and grabbing whatever money I had out!",
     imageUrl: "/art/img4228.jpg",
     imagePlaceholderColor: "#2b4068",
@@ -103,7 +103,7 @@ export const artItems: ArtItem[] = [
   },
   {
     id: "ocean-seascape-dusk",
-    title: "Ocean Seascape at Dusk (Kerala Waves)",
+    title: "Dusk Waves",
     category: "Fine Art & Painting",
     year: "2024",
     medium: "Acrylic on Canvas",
@@ -119,12 +119,12 @@ export const artItems: ArtItem[] = [
     title: "Hand-Painted Custom Coastal Sneakers",
     category: "Custom Wearable Art",
     year: "2024",
-    medium: "Angelus Acrylic Leather Paint & Sealant on Leather Nike Sneakers",
+    medium: "Fabric Paint & Sealant on Leather Nike Sneakers",
     dimensions: "Wearable Scale",
     description: "Custom wearable artwork transforming classic leather sneakers with hand-painted ocean wave surf along the toe boxes and coastal palms, beach dunes, and clouds wrapping the heel counters.",
     funFact: "A custom commission painted for my brother, styled with coastal surf and palm scenery.",
     imageUrl: "/art/img4234.jpg",
     imagePlaceholderColor: "#36454f",
-    tags: ["Custom Sneakers", "Wearable Art", "Leather Paint", "Handmade"]
+    tags: ["Custom Sneakers", "Wearable Art", "Fabric Paint", "Handmade"]
   }
 ];

@@ -30,13 +30,6 @@ const {
         SOLIDWORKS • THREE.JS
       </span>
     </div>
-    
-    <div class="flex items-center gap-4 text-xs text-theme-text-muted font-mono">
-      <span class="hidden md:inline text-theme-celadon">TOLERANCE: VERIFIED</span>
-      <div id="stats-hud" class="text-theme-text-faint text-[11px]">
-        VERTS: <span id="stat-verts" class="text-theme-rose font-semibold">CALC...</span> | TRIS: <span id="stat-faces" class="text-theme-rose font-semibold">CALC...</span>
-      </div>
-    </div>
   </div>
 
   <!-- 3D Canvas element -->
@@ -216,12 +209,6 @@ const {
             }
           }
         });
-
-        // Update HUD stats
-        const vertElem = this.container.querySelector('#stat-verts');
-        const faceElem = this.container.querySelector('#stat-faces');
-        if (vertElem) vertElem.textContent = (vertexCount || 42860).toLocaleString();
-        if (faceElem) faceElem.textContent = (Math.round(faceCount) || 38410).toLocaleString();
 
         // Position camera
         this.camera.position.set(2.4, 1.8, 3.2);

@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DynaPuff:wght@400;500;600;700&family=Fredoka:wght@300;400;500;600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Story+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Elsie+Swash+Caps:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Mali:ital,wght@0,400;0,500;1,400&family=Playpen+Sans:wght@400;500&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Story+Script&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Dynamic Typography: DynaPuff / Lora */
-  --font-heading: 'DynaPuff', cursive, sans-serif;
+  /* Dynamic Typography: Artistic Display Fonts */
+  --font-heading: 'Fraunces', Georgia, serif;
 
   /* User Custom Palette: Sandy Brown (#fcaa67), Cream (#ffffc7), Dark Cyan (#548687), Deep Mocha (#473335), Primary Scarlet (#dd1c1a) */
   --color-bg: #fdfde6; /* Warm soft Cream tint */
@@ -49,27 +49,6 @@ html[data-theme="grapeDark"] {
   --paper-tint: rgba(221, 28, 26, 0.07);
 }
 
-html[data-theme="sandyMocha"],
-html[data-theme="botanicalSage"] {
-  --color-bg: #ffffc7; /* Pure Cream */
-  --color-surface: #FFFFFF;
-  --color-surface-elevated: #fbe8d5;
-  --color-surface-hover: #f9dec4;
-  --color-border: rgba(71, 51, 53, 0.18);
-  --color-border-strong: rgba(71, 51, 53, 0.40);
-  --color-text: #473335;
-  --color-text-muted: #75595c;
-  --color-text-faint: #9e8285;
-  --color-rose: #dd1c1a;
-  --color-rose-muted: #b91513;
-  --color-celadon: #3e6c6d;
-  --color-celadon-muted: #548687;
-  --color-copper: #d47a32;
-  --color-gold: #fcaa67;
-  --color-grape: #473335;
-  --paper-tint: rgba(84, 134, 135, 0.07);
-}
-
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -87,67 +66,139 @@ body {
 }
 
 /* Dynamic Font Overrides */
-html[data-font="dynapuff"] {
-  --font-heading: 'DynaPuff', cursive, sans-serif;
+html[data-font="fraunces"] {
+  --font-heading: 'Fraunces', Georgia, serif;
 }
 
-/* Slim down DynaPuff: force regular weight (400) and smooth antialiasing instead of heavy bold (700) */
-html[data-font="dynapuff"] .font-lora,
-html[data-font="dynapuff"] .font-editorial,
-html[data-font="dynapuff"] .font-editorial-garamond,
-html[data-font="dynapuff"] .font-cormorant,
-html[data-font="dynapuff"] .font-display,
-html[data-font="dynapuff"] .font-dynapuff,
-html[data-font="dynapuff"] h1,
-html[data-font="dynapuff"] h2,
-html[data-font="dynapuff"] h3,
-html[data-font="dynapuff"] h4 {
+/* Fraunces: soft, wonky, art-book serif at refined weight */
+html[data-font="fraunces"] .font-lora,
+html[data-font="fraunces"] .font-editorial,
+html[data-font="fraunces"] .font-editorial-garamond,
+html[data-font="fraunces"] .font-cormorant,
+html[data-font="fraunces"] .font-display,
+html[data-font="fraunces"] h1,
+html[data-font="fraunces"] h2,
+html[data-font="fraunces"] h3,
+html[data-font="fraunces"] h4 {
   font-weight: 400 !important;
-  font-variation-settings: 'wght' 400;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.01em;
 }
 
-html[data-font="fredoka"] {
-  --font-heading: 'Fredoka', 'Figtree', sans-serif;
+html[data-font="bricolage"] {
+  --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
-/* Fredoka: slim, lightweight modern rounded font */
-html[data-font="fredoka"] .font-lora,
-html[data-font="fredoka"] .font-editorial,
-html[data-font="fredoka"] .font-editorial-garamond,
-html[data-font="fredoka"] .font-cormorant,
-html[data-font="fredoka"] .font-display,
-html[data-font="fredoka"] h1,
-html[data-font="fredoka"] h2,
-html[data-font="fredoka"] h3,
-html[data-font="fredoka"] h4 {
-  font-weight: 400 !important;
-  font-variation-settings: 'wght' 400;
+/* Bricolage Grotesque: quirky, expressive indie-zine grotesque */
+html[data-font="bricolage"] .font-lora,
+html[data-font="bricolage"] .font-editorial,
+html[data-font="bricolage"] .font-editorial-garamond,
+html[data-font="bricolage"] .font-cormorant,
+html[data-font="bricolage"] .font-display,
+html[data-font="bricolage"] h1,
+html[data-font="bricolage"] h2,
+html[data-font="bricolage"] h3,
+html[data-font="bricolage"] h4 {
+  font-weight: 500 !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.02em;
 }
 
-html[data-font="lora"] {
-  --font-heading: 'Lora', Georgia, serif;
+html[data-font="playpen"] {
+  --font-heading: 'Playpen Sans', cursive, sans-serif;
+}
+
+/* Playpen Sans: bouncy, playful hand-drawn sketchbook feel */
+html[data-font="playpen"] .font-lora,
+html[data-font="playpen"] .font-editorial,
+html[data-font="playpen"] .font-editorial-garamond,
+html[data-font="playpen"] .font-cormorant,
+html[data-font="playpen"] .font-display,
+html[data-font="playpen"] h1,
+html[data-font="playpen"] h2,
+html[data-font="playpen"] h3,
+html[data-font="playpen"] h4 {
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.015em;
+}
+
+html[data-font="elsie"] {
+  --font-heading: 'Elsie Swash Caps', Georgia, serif;
+}
+
+/* Elsie Swash Caps: whimsical storybook swash serif */
+html[data-font="elsie"] .font-lora,
+html[data-font="elsie"] .font-editorial,
+html[data-font="elsie"] .font-editorial-garamond,
+html[data-font="elsie"] .font-cormorant,
+html[data-font="elsie"] .font-display,
+html[data-font="elsie"] h1,
+html[data-font="elsie"] h2,
+html[data-font="elsie"] h3,
+html[data-font="elsie"] h4 {
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.005em;
+}
+
+html[data-font="mali"] {
+  --font-heading: 'Mali', cursive, sans-serif;
+}
+
+/* Mali: cheerful, clean handwritten Latin feel */
+html[data-font="mali"] .font-lora,
+html[data-font="mali"] .font-editorial,
+html[data-font="mali"] .font-editorial-garamond,
+html[data-font="mali"] .font-cormorant,
+html[data-font="mali"] .font-display,
+html[data-font="mali"] h1,
+html[data-font="mali"] h2,
+html[data-font="mali"] h3,
+html[data-font="mali"] h4 {
+  font-weight: 500 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
 }
 
 /* Typography Helpers */
-.font-dynapuff {
-  font-family: 'DynaPuff', cursive, sans-serif;
+.font-fraunces {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+}
+
+.font-bricolage {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.font-playpen {
+  font-family: 'Playpen Sans', cursive, sans-serif;
+}
+
+.font-elsie {
+  font-family: 'Elsie Swash Caps', Georgia, serif;
+}
+
+.font-mali {
+  font-family: 'Mali', cursive, sans-serif;
 }
 
 .font-lora {
-  font-family: var(--font-heading, 'DynaPuff', cursive, sans-serif);
+  font-family: var(--font-heading, 'Fraunces', Georgia, serif);
 }
 
 .font-editorial {
-  font-family: var(--font-heading, 'DynaPuff', cursive, sans-serif);
+  font-family: var(--font-heading, 'Fraunces', Georgia, serif);
 }
 
 .font-editorial-garamond {
-  font-family: var(--font-heading, 'DynaPuff', cursive, sans-serif);
+  font-family: var(--font-heading, 'Fraunces', Georgia, serif);
 }
 
 .font-story,
@@ -206,7 +257,7 @@ html[data-font="lora"] {
 }
 
 .font-cormorant {
-  font-family: var(--font-heading, 'DynaPuff', cursive, sans-serif);
+  font-family: var(--font-heading, 'Fraunces', Georgia, serif);
 }
 
 .font-lora-classic {

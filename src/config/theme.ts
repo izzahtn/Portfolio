@@ -71,30 +71,6 @@ export const themes: Record<string, ThemePalette> = {
       gold: "#ffffc7",          // Cream
       paperTint: "rgba(221, 28, 26, 0.07)",
     }
-  },
-  sandyMocha: {
-    id: "sandyMocha",
-    name: "Sandy Brown & Dark Cyan",
-    description: "Sandy Brown accents, Dark Cyan teal, and Cream highlights",
-    isDark: false,
-    colors: {
-      bg: "#ffffc7",           // Pure Cream
-      surface: "#FFFFFF",
-      surfaceElevated: "#fbe8d5",
-      surfaceHover: "#f9dec4",
-      border: "rgba(71, 51, 53, 0.18)",
-      borderStrong: "rgba(71, 51, 53, 0.40)",
-      text: "#473335",
-      textMuted: "#75595c",
-      textFaint: "#9e8285",
-      rose: "#dd1c1a",
-      roseMuted: "#b91513",
-      celadon: "#3e6c6d",
-      celadonMuted: "#548687",
-      copper: "#d47a32",
-      gold: "#fcaa67",
-      paperTint: "rgba(84, 134, 135, 0.07)",
-    }
   }
 };
 

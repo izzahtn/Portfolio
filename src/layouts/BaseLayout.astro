@@ -31,16 +31,17 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
 
-    <!-- Google Fonts: DynaPuff, Fredoka, Lora & Typography -->
+    <!-- Google Fonts: Fun Artistic Display Fonts & Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600;700&family=Fredoka:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Elsie+Swash+Caps:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Mali:ital,wght@0,400;0,500;1,400&family=Playpen+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
     <!-- Script to prevent Theme & Font FOUC -->
     <script is:inline>
-      const savedTheme = localStorage.getItem('portfolio-theme') || 'heritageLight';
+      const rawTheme = localStorage.getItem('portfolio-theme');
+      const savedTheme = rawTheme === 'heritageDark' ? 'heritageDark' : 'heritageLight';
       document.documentElement.setAttribute('data-theme', savedTheme);
-      const savedFont = localStorage.getItem('portfolio-font') || 'dynapuff';
+      const savedFont = localStorage.getItem('portfolio-font-v3') || 'fraunces';
       document.documentElement.setAttribute('data-font', savedFont);
     </script>
   </head>

@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = {
   role: "Mechanical Engineer & Artist",
   institution: "Cornell University, College of Engineering",
   degree: "B.S. in Mechanical Engineering",
-  gradDate: "Spring 2029",
+  gradDate: "Dec. 2028",
   dossierId: "#2029-ME",
   location: "Ithaca, NY & Danbury, CT",
   email: "izzahtn@gmail.com",

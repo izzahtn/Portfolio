@@ -38,70 +38,123 @@ export const projects: Project[] = [
   {
     slug: "baja-rear-control-arms",
     number: "01",
-    title: "TG23 Rear Suspension Links & Kinematics",
+    title: "TG23 Rear Suspension Links",
     shortTitle: "Rear Suspension Links",
     organization: "Cornell Baja SAE Racing",
     category: "Vehicle Suspension & FEA",
-    timeline: "2025 – 2026 Season",
+    timeline: "Fall 2026",
     role: "Mechanical Engineer — Suspension Subteam",
-    summary: "Design, vehicle packaging, and Ansys structural FEA for Cornell Baja Racing's TG23 rear suspension links, transitioning from previous bent lower tubes to optimized straight-tube links analyzed across 6 dynamic vehicle load cases.",
+    summary: "Complete redesign, parametric CAD modeling, custom weld fixturing, and Ansys structural FEA for Cornell Baja Racing's TG23 rear suspension links—iterated 4 times into a straight-tube Al 7005 / heat-treated 4130 chromoly architecture evaluated across 6 dynamic load cases.",
+    heroImage: "/images/rear-links/rear_corner_hero.png",
     has3dModel: false,
-    tags: ["Ansys Mechanical", "FEA", "SolidWorks", "Suspension Kinematics", "4130 Chromoly", "Baja SAE"],
+    tags: ["Ansys Mechanical", "FEA", "SolidWorks", "Al 7005", "4130 Chromoly", "Weld Fixturing", "Baja SAE"],
+    images: [
+      {
+        url: "/images/rear-links/rear_corner_hero.png",
+        caption: "Full TG23 rear corner CAD assembly showing the rear tire, blue coilover shock, tie rod, and redesigned upper and lower suspension links."
+      },
+      {
+        url: "/images/rear-links/rear_corner_overview.png",
+        caption: "Rear corner overview illustrating the upright, tie rod, shock absorber, and straight-tube upper and lower A-arms connecting via spherical bearings."
+      },
+      {
+        url: "/images/rear-links/links_shock_tabs_detail.png",
+        caption: "Redesigned rear lower shock tabs working off a single cross tube: one bent tab tucked close to the tube paired with a straight tab welded flush with no gap."
+      },
+      {
+        url: "/images/rear-links/shock_tab_clearance.png",
+        caption: "Close-up clearance check between the coilover shock body, lower link cross tube, and clevis mounting tabs through full articulation."
+      },
+      {
+        url: "/images/rear-links/upper_spherical_pivot.png",
+        caption: "Upper spherical bearing pivot and tube miter connecting the Al 7005 upper A-arm directly to the rear upright, using wider cups with unnecessary cutouts removed."
+      },
+      {
+        url: "/images/rear-links/links_side_view.png",
+        caption: "Side profile of the flat, straight-tube lower link geometry—removing last year's bends to simplify fabrication while aligning shock tabs with the shock axis."
+      },
+      {
+        url: "/images/rear-links/fea_load_case_overview.png",
+        caption: "Load case overview diagram showing all 6 remote forces (Landing, Outboard/Inboard Curbslam, Rear End, Tree Boom, Tree Toast) applied at the upright center."
+      },
+      {
+        url: "/images/rear-links/fea_setup_boundary_conditions.png",
+        caption: "Example ANSYS Mechanical setup for the Landing load case: 720 lbf remote force (t = 0.22605 s) with four cylindrical supports constraining the inboard pivot bores."
+      },
+      {
+        url: "/images/rear-links/fea_all_load_cases_combined.png",
+        caption: "Equivalent von-Mises stress contour plots and Factor of Safety (FOS) summary across all 6 dynamic vehicle load cases. Note: Tree Boom FOS (0.795 pre-welds) is expected to rise to ~1.095 once kiss-miter welds are included."
+      },
+      {
+        url: "/images/rear-links/fixture_assembly_combined.png",
+        caption: "Custom weld fixture assemblies designed for both the Lower (left) and Upper (right) A-arms to maintain strict pivot-bore alignment during fabrication."
+      }
+    ],
     specs: [
-      { label: "Vehicle Platform", value: "Cornell Baja Racing TG23" },
-      { label: "Suspension Architecture", value: "Dual-Link Independent Rear Suspension (IRS)" },
-      { label: "Link Configuration", value: "Upper Wishbone A-Arm + Lower Shock-Bearing Link" },
-      { label: "Tube Geometry", value: "Straight Lower & Upper Tubes (Stress & Weight Optimized)" },
-      { label: "Structural Materials", value: "4130 Chromoly Steel Alloy + Precision Machined Cups" },
-      { label: "FEA Simulation Suite", value: "Ansys Mechanical Structural Solver" },
-      { label: "Dynamic Load Cases", value: "6 Cases: Landing, In/Outboard Curbslam, Rear End, Tree Boom, Tree Toast" },
-      { label: "Kinematic Motion", value: "Multi-Axis Travel Without Steering Linkage Coupling" },
-      { label: "Shock Mounting", value: "Direct Lower-Link Clevis Tabs Braced to Trailing Arm" },
-      { label: "Fabrication & Fixturing", value: "Self-Machined Weld Fixtures & TIG-Welded Linkages" },
+      { label: "Vehicle Platform", value: "Cornell Baja Racing TG23 (Fall 2026)" },
+      { label: "Upper A-Arms", value: "Al 7005 • 0.875\" × 0.065\" Rear Member & Cups" },
+      { label: "Lower A-Arms", value: "4130 Steel (Heat Treated) • 1\" × 0.049\" & 0.035\" Members" },
+      { label: "Lower Cross Tube & Cups", value: "Cross Tube: 1\" × 0.065\" • Cups: 1\" × 0.049\"" },
+      { label: "Design Iterations", value: "4 Major Iterations (Robust Parametric CAD)" },
+      { label: "Fatigue Life Target", value: "50 Hours (Testing & Competition)" },
+      { label: "FEA Solver & Setup", value: "Ansys Mechanical • Upright-Center Remote Forces" },
+      { label: "Lowest Primary FOS", value: "Landing: 1.262 (Max 94,586 psi, 720 lbf load)" },
+      { label: "Highest FOS Cases", value: "Rear End & Tree Toast: 1.692 (Max 46,183 psi)" },
+      { label: "Critical Pre-Weld Case", value: "Tree Boom: 0.795 pre-welds (~1.095 est. w/ welds)" },
+      { label: "Current Status", value: "Design & Weld Fixtures Complete • Sourcing Laser-Cut Tubes" },
     ],
     sections: [
       {
-        title: "01. Suspension Mandate & Transition to Straight-Tube Geometry",
-        subtitle: "Constraining wheel geometry, packaging shocks, and eliminating bend stresses",
-        content: "On a single-seat off-road Baja racer, the rear suspension links must constrain the rear wheels to the chassis frame, withstand massive multi-axis impact forces, and carry the vehicle's dynamic shock absorber assemblies through extreme articulation. Unlike the front suspension, the rear linkages do not accommodate steering inputs, allowing geometry to be purely optimized for dynamic camber curves, driveshaft clearance, and impact absorption.",
+        title: "01. Design Requirements & Prior-Year Research",
+        subtitle: "Learning from TG22 fabrication hurdles and TG21 lower-link failures",
+        content: "On a Baja SAE vehicle, the rear links act like a double wishbone suspension constraining the upright and wheel to the frame while carrying the rear shock absorber. Heavily tested during S&T (rock crawls, jumps, logs), endurance, and hill climb events, the links face unpredictable multi-axis loads from debris and terrain. After reviewing the two preceding cars, I targeted a balance of strength, weight reduction, and simpler fabrication over a required 50-hour fatigue life.",
         bulletPoints: [
-          "Identified root limitations in previous vehicle designs: past cars utilized bent lower tubes to gain ground clearance and angle shock tabs, but this required an auxiliary crossbar, introduced bend stress concentrations, and consumed scarce packaging envelope near frame hardpoints.",
-          "Selected straight-tube architecture for both uppers and lowers: eliminates the need to relocate frame shock hardpoints, removes manufacturing bend dies, eases welding fixturing, and cuts overall unsprung mass.",
-          "In the latest design iteration, the secondary crossbar from the center bar to the lower link side has been eliminated, simplifying the weldment while maintaining high structural rigidity.",
-          "Engineered simplified bearing cup geometry for precision lathe machining and seamless fitment with spherical articulation bearings."
+          "TG22 Findings: Performed well on track, but bends in the lower links for ground clearance increased fabrication complexity, forced thicker trailing/leading tubes (adding weight), and created tight welding clearance around the Y-shaped crossbar.",
+          "TG21 Findings: Used a straight-tube layout with a single crossbar perpendicular to the shock axis, which closely inspired TG23. Resolved TG21's bending issues (proper heat treat) and high spherical friction (wider bearing cups from weld-warp prevention), while dropping unnecessary cutouts in the bearing cups.",
+          "Constraints & Objectives: Adhere strictly to inboard/outboard suspension geometry points, maintain clearance to driveshafts and suspension components, hit 50-hour fatigue life, simplify fabrication, reduce weight, and lower stress concentrations in ANSYS."
         ],
         callout: {
           type: "spec",
-          title: "Design Constraints & Manufacturing Objectives",
-          text: "• Architecture: Straight lower & upper tubes (no bends)\n• Frame Packaging: Zero relocation of chassis shock mount hardpoints\n• Clearance: Strict envelope clearance to dynamic rotating driveshafts\n• Manufacturability: Streamlined welding setups and simplified lathe-turned bearing cups"
+          title: "Rear Suspension Link Tube Summary (Table 1)",
+          text: "Upper A-Arms (Al 7005)\n• Rear member: 0.875\" × 0.065\"  |  Cups: 0.875\" × 0.065\"\n\nLower A-Arms (Steel 4130 Heat Treated)\n• Rear member: 1\" × 0.049\" & 1\" × 0.035\"\n• Cross tube: 1\" × 0.065\"  |  Cups: 1\" × 0.049\""
         }
       },
       {
-        title: "02. Ansys Structural FEA Across 6 Dynamic Load Cases",
-        subtitle: "Simulating landing shock, obstacle collisions, and high-speed curb strikes",
-        content: "Using Ansys Mechanical, finite element structural simulations were executed across multiple suspension ride positions to identify peak stress concentrations and verify structural integrity against yield. The rear linkages were evaluated against 6 core vehicle load cases derived from off-road racing conditions:",
+        title: "02. Straight-Tube Geometry, Shock Tabs & Clearances",
+        subtitle: "Returning to a flat design with a single crossbar aligned to the shock axis",
+        content: "TG23 removes last year's ground-clearance bends in favor of a flat, straight-tube design with a single crossbar matched to the width of the main tubes and oriented perpendicular to the shock axis. Over four major CAD iterations, the model reached a parametric state where upstream geometry updates no longer break downstream links or tab fitup.",
         bulletPoints: [
-          "Landing: Simulates peak dynamic vertical compression following a 6-foot jump landing with full shock damping resistance.",
-          "Outboard & Inboard Curbslam: Evaluates high-energy lateral tire strikes against immovable obstacles, testing crossmember shear and trailing arm bending.",
-          "Rear End Collision: Models direct reverse impact deceleration forces transmitted through the rear upright.",
-          "Tree Boom & Tree Toast: Simulates frontal and oblique high-speed tree collisions typical of endurance woods courses, testing trailing-arm buckling resistance.",
-          "Stress & Tab Optimization: Refining the Ansys model with solid weld fillets and optimizing the transition geometry between the shock mounting tabs and the trailing arm."
+          "Aligned shock tabs directly with the shock axis so the single cross arm carries the bulk of the shock force instead of overloading the mounting tabs.",
+          "Simplified lower shock tabs to work off one cross arm rather than two, solving TG21's tight shock-point constraint by pairing one bent tab tucked close to the tube with one straight tab welded directly to the tube with no gap.",
+          "Verified packaging clearance between the coilover shock body, cross tube, and mounting clevis, as well as upper spherical pivot articulation and miter fitup at the rear upright."
         ],
         callout: {
           type: "formula",
-          title: "Dynamic Evaluation Regime",
-          text: "\\text{6 Critical Load Cases: } \\begin{cases} \\text{Vertical: Landing} \\\\ \\text{Lateral: Inboard \\& Outboard Curbslam} \\\\ \\text{Longitudinal: Rear End Impact} \\\\ \\text{Oblique Obstacle: Tree Boom \\& Tree Toast} \\end{cases}"
+          title: "Hand Calculations (Beam Deflection & Eccentric Buckling)",
+          text: "Off-center beam load deflection & slope:\n  c = ∛((1/3) · b · (L + a))    |    θ_B = (W·a·c²) / (2·L·E·I)\n  θ_A = ((L + b)/(L + a)) · θ_B   |    y_c = (W·a·c³) / (3·L·E·I)    |    δ = (W·a·b) / L\n\nEccentric axial column stress (Secant Formula):\n  σ_max = (P / A) · [1 + (e·c / r²) · sec((L_eff / 2r) · √(P / (A·E)))]"
         }
       },
       {
-        title: "03. Machine Shop Fabrication & Welded Fixturing",
-        subtitle: "Custom in-house weld fixtures, precision lathe-turned cups, and TIG welding execution",
-        content: "Manufacturability is central to how I approach this project. Rather than relying on generic shop clamps, I am making the dedicated weld fixtures myself in the machine shop to locate the suspension tubes and bearing cups with strict geometric accuracy before and during TIG welding.",
+        title: "03. Ansys Structural FEA Across 6 Load Cases",
+        subtitle: "Upright-center remote forces and Factor of Safety verification",
+        content: "All six load cases were modeled in Ansys Mechanical using remote forces applied at the center of the upright with four cylindrical supports constraining the inboard pivot bores (e.g., 720 lbf Landing remote force at t = 0.22605 s). Evaluating von-Mises equivalent stress across every case highlighted localized weld and kiss-miter concentrations prior to explicit weld modeling:",
         bulletPoints: [
-          "Personally fabricating custom weld fixtures to clamp the tubes and maintain strict pivot centerline alignment across both A-arm pivot axes during TIG welding.",
-          "Welding the 4130 chromoly linkages with tight coped fitup, sequencing passes to manage heat input and eliminate thermal distortion across the bearing cups.",
-          "Simplified bearing cups machined on manual lathes to ±0.0005\" press-fit tolerances, verified with telescoping bore gauges.",
-          "Transitioning to straight tubing eliminated complex tube-bending setups, allowing fixturing and welding to proceed with minimal cycle time."
+          "Landing (Max 94,586 psi | FOS = 1.262): Primary vertical load case expected to yield the lowest overall FOS; peak stress sits off the link tubes (local probes ~81.1–81.7 ksi along the lower arm), confirming solid load capacity.",
+          "Outboard Curbslam (Max 73,148 psi | FOS = 1.408, ~1.1 w/ welds): Lateral impact from the outside of the wheel pushing in; peak stress occurs at the weld where the lower tubes join the bearing cup.",
+          "Inboard Curbslam (Max 73,147 psi | FOS = 1.408, ~1.1 w/ welds): Opposite lateral strike sharing the same bearing-cup weld concern.",
+          "Rear End (Max 46,183 psi | FOS = 1.692): Impact from behind; mild stress concentration at the upper kiss miter where tubes meet the bearing cup (13,804 psi probed at lower cup Node 35052).",
+          "Tree Boom (Max 80,936 psi | FOS = 0.795 pre-welds, ~1.095 est. w/ welds): High off-center side impact (tree or log strike); stress peaks at the kiss miter where adding weld fillets is expected to raise FOS by ~0.3 into the safe zone.",
+          "Tree Toast (Max 46,183 psi | FOS = 1.692): Front-of-wheel strike (unlikely for rears); minor concern slightly above the upper kiss miter (23,400 psi probed at Node 33271)."
+        ]
+      },
+      {
+        title: "04. Weld Fixturing, Current Status & Next Steps",
+        subtitle: "Completed fixtures, upcoming laser-cut tubing, and ANSYS weld improvements",
+        content: "Both the rear suspension link design and the dedicated weld fixture assemblies for the Upper and Lower A-arms are complete. The links will be welded together on these jigs to preserve tight inboard and outboard pivot alignment, with full build documentation planned for the Spring Technical Report.",
+        bulletPoints: [
+          "Current Status: CAD designs for the links and weld fixtures are finished and being prepared for send-out; coordinating tube ordering and laser-cutting of the straight tubes.",
+          "ANSYS Weld Modeling Tradeoff: Explicit solid weld modeling in ANSYS Discovery proved too complex and time-consuming for the Fall deadline—factoring expected weld reinforcement at kiss miters and bearing-cup joints into FOS interpretation instead.",
+          "Future Improvements: Model full welds directly inside ANSYS, continue refining the shock-tab geometry, and build hands-on welding practice during fabrication."
         ]
       }
     ]
@@ -177,12 +230,7 @@ export const projects: Project[] = [
           "Programmed final 2D adaptive pocketing operations to remove non-structural material, achieving significant weight savings while maintaining full thread integrity.",
           "Fabricated two complete sets of newly machined X and T blocks as competition hot spares for immediate trackside swap capability.",
           "Prepared custom line lengths: Masters-to-X (17 in), X-to-Longer Side (35 in), X-to-Shorter Side (26 in), Masters-to-T (38 in), and T-to-Rear Caliper (50 in)."
-        ],
-        callout: {
-          type: "formula",
-          title: "Distribution Block Port Architecture",
-          text: "\\text{Line Ports: } 6\\text{mm Tapped} \\quad \\Big| \\quad \\text{Pressure Sensor: } 7/16\\text{\" Tapped} \\quad \\Big| \\quad \\text{Sealing: } \\text{Faced Slides + Copper Crush Washers}"
-        }
+        ]
       },
       {
         title: "03. Chassis Routing, Caliper Placement & Fluid Bleed Testing",
