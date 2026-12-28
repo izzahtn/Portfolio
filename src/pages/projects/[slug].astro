@@ -2,6 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CadViewer from '../../components/3d/CadViewer.astro';
 import { projects, type Project } from '../../data/projects';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+function renderTex(tex: string): string {
+  return katex.renderToString(tex, {
+    displayMode: true,
+    throwOnError: false,
+    strict: false,
+  });
+}
 
 export function getStaticPaths() {
   return projects.map((p) => ({
@@ -20,6 +30,7 @@ const { project } = Astro.props;
 const currentIndex = projects.findIndex((p) => p.slug === project.slug);
 const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
 const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
+const isWhiteBg = project.slug === 'baja-rear-control-arms';
 ---
 
 <BaseLayout
@@ -70,6 +81,26 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
       </div>
     </div>
 
+    <!-- Compact Terms to Know Glossary (when project provides terms) -->
+    {project.terms && project.terms.length > 0 && (
+      <section class="p-5 sm:p-6 bg-theme-surface border border-theme-border rounded-xl shadow-xs space-y-3">
+        <div class="flex items-center justify-between border-b border-theme-border/70 pb-2">
+          <h2 class="text-sm sm:text-base font-bold font-editorial text-theme-text uppercase tracking-wide">
+            Terms to Know
+          </h2>
+          <span class="text-[10px] font-mono text-theme-celadon uppercase tracking-wider">Quick Glossary</span>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs font-sans">
+          {project.terms.map((item) => (
+            <div class="space-y-0.5">
+              <dt class="font-bold text-theme-text">{item.term}</dt>
+              <dd class="text-theme-text-muted leading-relaxed">{item.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
     <!-- Interactive 3D Model Stage (if project has 3D assets) -->
     {project.has3dModel && (
       <div class="space-y-3 pt-2">
@@ -88,15 +119,15 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
       </div>
     )}
 
-    <!-- Project Photographs & Technical Drawings -->
-    {project.images && project.images.length > 0 && (
+    <!-- Top Image Gallery (for projects NOT using inline tech-report layout) -->
+    {!project.inlineLayout && project.images && project.images.length > 0 && (
       <div class="space-y-6 pt-4">
         <div class="border-b border-theme-border pb-3 flex items-center justify-between">
           <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-theme-text">
             {project.slug === 'nitrogen-laser-pulse-amplifier' ? 'Laboratory Documentation & Experimental Plots' : 'Engineering Documentation & Technical Drawings'}
           </h2>
           <span class="text-xs font-mono text-theme-rose">
-            {project.images.length} FIGURES
+            {project.images.length} FIGURES • CLICK TO ZOOM
           </span>
         </div>
 
@@ -107,14 +138,24 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
             return (
               <div class={`matting-frame shadow-md group ${isWide ? 'md:col-span-2' : ''}`}>
                 <div class="matting-frame-inner p-4 bg-theme-surface space-y-3">
-                  <div class={`overflow-hidden rounded-sm border border-theme-border ${project.slug === 'baja-rear-control-arms' ? 'bg-white p-2' : 'bg-black/5'} ${isWide ? 'aspect-[16/9] sm:aspect-[2.2/1]' : isDiagram ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[4/3]'} flex items-center justify-center`}>
+                  <button
+                    type="button"
+                    class={`lightbox-trigger w-full overflow-hidden rounded-sm border border-theme-border bg-black/5 ${isWide ? 'aspect-[16/9] sm:aspect-[2.2/1]' : isDiagram ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[4/3]'} flex items-center justify-center cursor-zoom-in relative`}
+                    data-src={img.url}
+                    data-caption={img.caption}
+                    data-label={`Figure ${String(i + 1).padStart(2, '0')}`}
+                    aria-label={`Zoom Figure ${String(i + 1).padStart(2, '0')}`}
+                  >
                     <img
                       src={img.url}
                       alt={img.caption}
                       class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                       loading="lazy"
                     />
-                  </div>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 right-2 px-2 py-1 rounded-full bg-black/70 text-white text-[10px] font-mono pointer-events-none">
+                      Zoom ⤢
+                    </span>
+                  </button>
                   <div class="space-y-1">
                     <span class="font-mono text-[10px] text-theme-rose uppercase font-bold block">
                       Figure {String(i + 1).padStart(2, '0')}
@@ -131,13 +172,13 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
       </div>
     )}
 
-    <!-- Two-Column Layout: Narrative vs. Technical Specifications -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-6">
+    <!-- Two-Column Layout: Narrative (+ Inline Tech Report Figures) vs. Technical Specifications -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
       
       <!-- Narrative Column -->
-      <div class="lg:col-span-8 space-y-10">
+      <div class="lg:col-span-8 space-y-8">
         {project.sections.map((sec) => (
-          <section class="p-8 sm:p-10 bg-theme-surface border border-theme-border space-y-5 shadow-sm rounded-sm">
+          <section class="p-6 sm:p-8 bg-theme-surface border border-theme-border space-y-5 shadow-sm rounded-xl">
             <div class="space-y-1.5 border-b border-theme-border pb-4">
               <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-theme-text">
                 {sec.title}
@@ -153,11 +194,79 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
               {sec.content}
             </p>
 
+            {/* First inline image if it is a hideLabel overview diagram (puts it right above the table/bullets!) */}
+            {sec.images && sec.images.filter(im => im.hideLabel).length > 0 && (
+              <div class="space-y-4">
+                {sec.images.filter(im => im.hideLabel).map((img) => (
+                  <button
+                    type="button"
+                    class="lightbox-trigger group w-full overflow-hidden rounded-lg border border-theme-border bg-white cursor-zoom-in relative block"
+                    data-src={img.url}
+                    data-caption=""
+                    data-label=""
+                    aria-label="Enlarge load case overview diagram"
+                  >
+                    <img
+                      src={img.url}
+                      alt="Remote force load case overview diagram"
+                      class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-[10px] font-mono pointer-events-none">
+                      Click to zoom ⤢
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Structured FEA Results Table */}
+            {sec.feaTable && sec.feaTable.length > 0 && (
+              <div class="overflow-hidden rounded-lg border border-theme-border">
+                <div class="hidden sm:grid grid-cols-12 gap-3 px-4 py-2.5 bg-theme-bg border-b border-theme-border text-[10px] font-mono uppercase tracking-wider text-theme-text-faint font-bold">
+                  <div class="col-span-3">Load Case</div>
+                  <div class="col-span-2">Max Stress</div>
+                  <div class="col-span-2">FOS</div>
+                  <div class="col-span-5">Key Observation</div>
+                </div>
+                <div class="divide-y divide-theme-border/70">
+                  {sec.feaTable.map((row) => (
+                    <div class={`grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 p-4 items-start text-xs font-sans ${row.highlight ? 'bg-theme-rose/5' : 'bg-theme-surface'}`}>
+                      <div class="sm:col-span-3 font-bold text-theme-text text-sm sm:text-xs">
+                        {row.name}
+                      </div>
+                      <div class="sm:col-span-2 font-mono text-theme-text-muted">
+                        <span class="sm:hidden text-[10px] uppercase text-theme-text-faint mr-1">Max:</span>
+                        {row.maxStress}
+                      </div>
+                      <div class="sm:col-span-2 space-y-0.5">
+                        <span class={`inline-block px-2 py-0.5 rounded-full font-mono text-[11px] font-bold ${
+                          row.highlight
+                            ? 'bg-theme-rose/15 text-theme-rose border border-theme-rose/30'
+                            : 'bg-theme-celadon/15 text-theme-celadon border border-theme-celadon/30'
+                        }`}>
+                          {row.fos}
+                        </span>
+                        {row.fosNote && (
+                          <span class="block text-[10px] font-mono text-theme-text-faint">
+                            {row.fosNote}
+                          </span>
+                        )}
+                      </div>
+                      <div class="sm:col-span-5 text-theme-text-muted leading-relaxed">
+                        {row.notes}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {sec.bulletPoints && sec.bulletPoints.length > 0 && (
-              <ul class="space-y-2.5 pt-2 text-sm text-theme-text font-sans">
+              <ul class="space-y-2.5 pt-1 text-sm text-theme-text font-sans">
                 {sec.bulletPoints.map((bp) => (
                   <li class="flex items-start gap-2.5">
-                    <span class="text-theme-celadon font-bold mt-1">›</span>
+                    <span class="text-theme-celadon font-bold mt-0.5">›</span>
                     <span class="leading-relaxed">{bp}</span>
                   </li>
                 ))}
@@ -165,13 +274,82 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
             )}
 
             {sec.callout && (
-              <div class="p-5 bg-theme-bg/80 border-l-4 border-theme-copper space-y-2 text-xs font-sans rounded-r-sm">
+              <div class="p-5 bg-theme-bg/80 border-l-4 border-theme-copper space-y-3 text-xs font-sans rounded-r-sm">
                 <div class="text-theme-copper font-bold uppercase tracking-wider text-[11px]">
                   {sec.callout.title}
                 </div>
-                <div class="text-theme-text-muted leading-relaxed font-mono whitespace-pre-line">
-                  {sec.callout.text}
-                </div>
+                {sec.callout.text && (
+                  <div class={`text-theme-text-muted leading-relaxed whitespace-pre-line ${sec.callout.equations ? 'font-sans text-xs' : 'font-mono'}`}>
+                    {sec.callout.text}
+                  </div>
+                )}
+                {sec.callout.equations && sec.callout.equations.length > 0 && (
+                  <div class={`grid gap-2 pt-0.5 ${sec.callout.equations.length > 1 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
+                    {sec.callout.equations.map((eq) => {
+                      const isWideEq = sec.callout.equations!.length > 1 && eq.tex.length > 60;
+                      return (
+                        <div class={`px-3 py-1.5 rounded-md bg-theme-surface border border-theme-border/60 overflow-x-auto flex flex-col justify-center ${isWideEq ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="flex-1 text-theme-text text-xs sm:text-sm [&_.katex-display]:my-1" set:html={renderTex(eq.tex)} />
+                            {eq.label && (
+                              <span class="font-mono text-[10px] text-theme-text-faint shrink-0">
+                                ({eq.label})
+                              </span>
+                            )}
+                          </div>
+                          {eq.note && (
+                            <div class="text-[10px] font-sans italic text-theme-text-muted text-center -mt-0.5 pb-0.5">
+                              ({eq.note})
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Labeled Inline Tech Report Figures */}
+            {sec.images && sec.images.filter(im => !im.hideLabel).length > 0 && (
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {sec.images.filter(im => !im.hideLabel).map((img) => {
+                  const captionMatch = img.caption?.match(/^(Figure\s+\d+):\s*(.*)$/);
+                  const figLabel = captionMatch ? captionMatch[1] : '';
+                  const figText = captionMatch ? captionMatch[2] : (img.caption || '');
+                  return (
+                    <figure class={`rounded-lg border border-theme-border bg-theme-bg/40 p-3 space-y-2 group ${img.wide ? 'sm:col-span-2' : ''}`}>
+                      <button
+                        type="button"
+                        class={`lightbox-trigger w-full overflow-hidden rounded-md border border-theme-border ${isWhiteBg ? 'bg-white p-2' : 'bg-black/5'} ${img.wide ? 'aspect-auto' : 'aspect-[4/3]'} flex items-center justify-center cursor-zoom-in relative`}
+                        data-src={img.url}
+                        data-caption={figText}
+                        data-label={figLabel}
+                        aria-label={`Zoom ${figLabel || 'figure'}`}
+                      >
+                        <img
+                          src={img.url}
+                          alt={img.caption || 'Engineering figure'}
+                          class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                        />
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-mono pointer-events-none">
+                          Zoom ⤢
+                        </span>
+                      </button>
+                      {img.caption && (
+                        <figcaption class="text-[11px] text-theme-text-muted leading-relaxed font-sans px-0.5">
+                          {figLabel && (
+                            <span class="font-mono text-[10px] text-theme-rose uppercase font-bold mr-1.5">
+                              {figLabel}:
+                            </span>
+                          )}
+                          {figText}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -180,8 +358,8 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
 
       <!-- Specification Matrix Sidebar -->
       <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-        <div class="matting-frame shadow-xl">
-          <div class="matting-frame-inner p-6 space-y-5 bg-theme-surface font-sans text-xs">
+        <div class="matting-frame shadow-xl rounded-xl">
+          <div class="matting-frame-inner rounded-lg p-6 space-y-5 bg-theme-surface font-sans text-xs">
             <div class="border-b border-theme-border pb-3 flex items-center justify-between">
               <span class="font-bold text-theme-text uppercase font-editorial text-sm">Technical Specifications</span>
               <span class="text-theme-rose font-mono text-[10px]">VERIFIED</span>
@@ -203,9 +381,13 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
             <div class="pt-4 border-t border-theme-border">
               <a
                 href={`mailto:izzahtn@gmail.com?subject=Regarding ${encodeURIComponent(project.title)}`}
-                class="block w-full text-center py-2.5 rounded-full bg-theme-rose text-white text-xs font-semibold hover:bg-theme-rose-muted transition-colors shadow-sm"
+                class="w-full text-center py-2.5 px-4 rounded-full bg-theme-rose text-white text-xs font-semibold hover:bg-theme-rose-muted transition-colors shadow-sm inline-flex items-center justify-center gap-1.5"
+                title="Opens your email app with this project pre-filled as the subject"
               >
-                Inquire About This Work
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Email Me About This Project</span>
               </a>
             </div>
           </div>
@@ -248,4 +430,165 @@ const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex +
       </div>
     </div>
   </div>
+
+  <!-- Zoomable Image Lightbox Modal -->
+  <div
+    id="img-lightbox"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+  >
+    <!-- Top Controls Bar -->
+    <div class="w-full max-w-6xl flex items-center justify-between gap-3 pb-3 text-xs font-mono text-white">
+      <div class="flex items-center gap-2">
+        <button id="lb-zoom-out" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer transition-colors" title="Zoom out">−</button>
+        <span id="lb-zoom-level" class="min-w-[44px] text-center text-[11px]">100%</span>
+        <button id="lb-zoom-in" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer transition-colors" title="Zoom in">+</button>
+        <button id="lb-zoom-reset" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer transition-colors text-[11px]" title="Reset zoom">Reset</button>
+      </div>
+      <span class="hidden sm:inline text-[11px] text-white/70">Scroll or click +/− to zoom • Drag to pan • Esc to close</span>
+      <button id="lb-close" type="button" class="px-3.5 py-1 rounded-full bg-white/15 hover:bg-theme-rose cursor-pointer transition-colors">
+        ✕ Close
+      </button>
+    </div>
+
+    <!-- Zoomable Canvas -->
+    <div
+      id="lb-stage"
+      class="relative w-full max-w-6xl flex-1 max-h-[72vh] overflow-hidden rounded-xl border border-white/15 bg-white flex items-center justify-center select-none"
+    >
+      <img
+        id="lb-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[72vh] object-contain transition-transform duration-150 origin-center"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Caption Bar -->
+    <div id="lb-caption-bar" class="w-full max-w-6xl pt-3 text-center space-y-0.5 hidden">
+      <span id="lb-label" class="font-mono text-[10px] uppercase tracking-wider text-theme-gold font-bold block"></span>
+      <p id="lb-caption" class="text-xs sm:text-sm text-white/90 font-sans leading-relaxed max-w-4xl mx-auto"></p>
+    </div>
+  </div>
 </BaseLayout>
+
+<script>
+  const modal = document.getElementById('img-lightbox');
+  const stage = document.getElementById('lb-stage');
+  const img = document.getElementById('lb-img') as HTMLImageElement | null;
+  const labelEl = document.getElementById('lb-label');
+  const captionEl = document.getElementById('lb-caption');
+  const captionBar = document.getElementById('lb-caption-bar');
+  const zoomLevelEl = document.getElementById('lb-zoom-level');
+  const btnIn = document.getElementById('lb-zoom-in');
+  const btnOut = document.getElementById('lb-zoom-out');
+  const btnReset = document.getElementById('lb-zoom-reset');
+  const btnClose = document.getElementById('lb-close');
+
+  let scale = 1;
+  let tx = 0;
+  let ty = 0;
+  let isDragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  function applyTransform() {
+    if (!img) return;
+    if (scale <= 1) {
+      tx = 0;
+      ty = 0;
+    }
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    img.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
+    if (zoomLevelEl) zoomLevelEl.textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  function setZoom(next: number) {
+    scale = Math.min(4, Math.max(1, Number(next.toFixed(2))));
+    applyTransform();
+  }
+
+  function openLightbox(src: string, label: string, caption: string) {
+    if (!modal || !img) return;
+    img.src = src;
+    img.alt = caption || label || 'Enlarged figure';
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform();
+
+    if (captionBar && labelEl && captionEl) {
+      if (label || caption) {
+        labelEl.textContent = label;
+        labelEl.classList.toggle('hidden', !label);
+        captionEl.textContent = caption;
+        captionEl.classList.toggle('hidden', !caption);
+        captionBar.classList.remove('hidden');
+      } else {
+        captionBar.classList.add('hidden');
+      }
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = btn as HTMLElement;
+      openLightbox(el.dataset.src || '', el.dataset.label || '', el.dataset.caption || '');
+    });
+  });
+
+  btnIn?.addEventListener('click', (e) => { e.stopPropagation(); setZoom(scale + 0.5); });
+  btnOut?.addEventListener('click', (e) => { e.stopPropagation(); setZoom(scale - 0.5); });
+  btnReset?.addEventListener('click', (e) => { e.stopPropagation(); setZoom(1); });
+  btnClose?.addEventListener('click', closeLightbox);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+
+  stage?.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  img?.addEventListener('dblclick', () => setZoom(scale > 1 ? 1 : 2));
+
+  img?.addEventListener('pointerdown', (e) => {
+    if (scale <= 1) return;
+    isDragging = true;
+    startX = e.clientX - tx;
+    startY = e.clientY - ty;
+    img.setPointerCapture(e.pointerId);
+    applyTransform();
+  });
+
+  img?.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    tx = e.clientX - startX;
+    ty = e.clientY - startY;
+    applyTransform();
+  });
+
+  img?.addEventListener('pointerup', () => {
+    isDragging = false;
+    applyTransform();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal && !modal.classList.contains('hidden') && e.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+</script>
