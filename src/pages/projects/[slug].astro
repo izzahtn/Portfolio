@@ -52,54 +52,121 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
       </div>
     </div>
 
-    <!-- Hero Title Block -->
-    <div class="space-y-4 max-w-4xl">
-      <div class="flex items-center gap-3">
-        <span class="font-editorial text-3xl font-bold text-theme-rose">
-          Project {project.number}
-        </span>
-        <span class="w-12 h-[1px] bg-theme-border-strong"></span>
-        <span class="text-xs font-mono uppercase tracking-widest text-theme-celadon">
-          {project.category}
-        </span>
-      </div>
-
-      <h1 class="text-4xl sm:text-6xl font-bold font-editorial text-theme-text tracking-tight leading-[1.08]">
-        {project.title}
-      </h1>
-
-      <p class="text-base sm:text-lg text-theme-text-muted font-sans leading-relaxed pt-2">
-        {project.summary}
-      </p>
-
-      <div class="flex flex-wrap gap-2 pt-2">
-        {project.tags.map((t) => (
-          <span class="px-3 py-1 rounded-full text-xs font-sans border border-theme-border bg-theme-surface text-theme-text-muted">
-            #{t}
+    <!-- Hero Title Block (+ compact top-right PDF preview when available) -->
+    <div class={project.techReport ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start' : 'space-y-4 max-w-4xl'}>
+      <div class={project.techReport ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
+        <div class="flex items-center gap-3">
+          <span class="font-editorial text-3xl font-bold text-theme-rose">
+            Project {project.number}
           </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- Compact Terms to Know Glossary (when project provides terms) -->
-    {project.terms && project.terms.length > 0 && (
-      <section class="p-5 sm:p-6 bg-theme-surface border border-theme-border rounded-xl shadow-xs space-y-3">
-        <div class="flex items-center justify-between border-b border-theme-border/70 pb-2">
-          <h2 class="text-sm sm:text-base font-bold font-editorial text-theme-text uppercase tracking-wide">
-            Terms to Know
-          </h2>
-          <span class="text-[10px] font-mono text-theme-celadon uppercase tracking-wider">Quick Glossary</span>
+          <span class="w-12 h-[1px] bg-theme-border-strong"></span>
+          <span class="text-xs font-mono uppercase tracking-widest text-theme-celadon">
+            {project.category}
+          </span>
         </div>
-        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs font-sans">
-          {project.terms.map((item) => (
-            <div class="space-y-0.5">
-              <dt class="font-bold text-theme-text">{item.term}</dt>
-              <dd class="text-theme-text-muted leading-relaxed">{item.definition}</dd>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-editorial text-theme-text tracking-tight leading-[1.08]">
+          {project.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-theme-text-muted font-sans leading-relaxed pt-2">
+          {project.summary}
+        </p>
+
+        {project.techReport && (
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={project.techReport.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-theme-rose hover:bg-theme-rose-muted text-white text-sm font-bold shadow-lg hover:shadow-xl transition-all"
+              aria-label={`Open ${project.techReport.title} in a new tab`}
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span>Open Full Technical Report{project.techReport.pageCount ? ` (${project.techReport.pageCount} pp.)` : ''} ↗</span>
+            </a>
+            <a
+              href={project.techReport.url}
+              download={project.techReport.filename}
+              class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border-2 border-theme-rose/50 bg-theme-surface hover:bg-theme-rose/10 text-theme-rose text-xs font-mono font-bold transition-colors"
+              aria-label={`Download ${project.techReport.title}`}
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      {project.techReport && (
+        <aside
+          id="tech-report-pdf"
+          aria-labelledby="tech-report-heading"
+          class="lg:col-span-5 bg-theme-surface border border-theme-border rounded-xl shadow-md overflow-hidden"
+        >
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-theme-border bg-theme-bg/60">
+            <div class="min-w-0">
+              <span class="text-[9px] font-mono uppercase tracking-wider text-theme-rose font-bold block leading-tight">
+                Tech Report{project.techReport.pageCount ? ` • ${project.techReport.pageCount} pp.` : ''}
+              </span>
+              <h2 id="tech-report-heading" class="text-xs font-bold font-editorial text-theme-text truncate">
+                {project.techReport.title}
+              </h2>
             </div>
-          ))}
-        </dl>
-      </section>
-    )}
+            <div class="flex items-center gap-1.5 text-[10px] font-mono shrink-0">
+              <a
+                href={project.techReport.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2 py-1 rounded-full border border-theme-border bg-theme-surface hover:border-theme-rose hover:text-theme-rose text-theme-text transition-colors"
+                aria-label={`Open ${project.techReport.title} in a new tab`}
+              >
+                Open ↗
+              </a>
+              <a
+                href={project.techReport.url}
+                download={project.techReport.filename}
+                class="px-2.5 py-1 rounded-full bg-theme-rose hover:bg-theme-rose-muted text-white font-semibold transition-colors"
+                aria-label={`Download ${project.techReport.title}`}
+              >
+                PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full bg-theme-bg">
+            <object
+              data={`${project.techReport.url}#view=FitH&toolbar=0`}
+              type="application/pdf"
+              class="w-full h-[290px] sm:h-[320px] lg:h-[300px] block"
+              aria-label={`Compact PDF preview of ${project.techReport.title}`}
+            >
+              <iframe
+                src={`${project.techReport.url}#view=FitH&toolbar=0`}
+                title={`PDF preview of ${project.techReport.title}`}
+                class="w-full h-[290px] sm:h-[320px] lg:h-[300px] border-0 block"
+              >
+                <div class="p-4 text-center space-y-2 text-xs text-theme-text-muted font-sans">
+                  <p>Inline PDF preview is unavailable in this browser.</p>
+                  <a
+                    href={project.techReport.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-theme-rose text-white text-[11px] font-semibold"
+                  >
+                    Open PDF ↗
+                  </a>
+                </div>
+              </iframe>
+            </object>
+          </div>
+        </aside>
+      )}
+    </div>
 
     <!-- Interactive 3D Model Stage (if project has 3D assets) -->
     {project.has3dModel && (
@@ -312,16 +379,16 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
 
             {/* Labeled Inline Tech Report Figures */}
             {sec.images && sec.images.filter(im => !im.hideLabel).length > 0 && (
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class={`grid gap-3 pt-2 ${sec.compactRow ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1 sm:grid-cols-2 gap-4'}`}>
                 {sec.images.filter(im => !im.hideLabel).map((img) => {
                   const captionMatch = img.caption?.match(/^(Figure\s+\d+):\s*(.*)$/);
                   const figLabel = captionMatch ? captionMatch[1] : '';
                   const figText = captionMatch ? captionMatch[2] : (img.caption || '');
                   return (
-                    <figure class={`rounded-lg border border-theme-border bg-theme-bg/40 p-3 space-y-2 group ${img.wide ? 'sm:col-span-2' : ''}`}>
+                    <figure class={`rounded-lg border border-theme-border bg-theme-bg/40 ${sec.compactRow ? 'p-2 space-y-1.5' : 'p-3 space-y-2'} group ${img.wide && !sec.compactRow ? 'sm:col-span-2' : ''}`}>
                       <button
                         type="button"
-                        class={`lightbox-trigger w-full overflow-hidden rounded-md border border-theme-border ${isWhiteBg ? 'bg-white p-2' : 'bg-black/5'} ${img.wide ? 'aspect-auto' : 'aspect-[4/3]'} flex items-center justify-center cursor-zoom-in relative`}
+                        class={`lightbox-trigger w-full overflow-hidden rounded-md border border-theme-border ${isWhiteBg ? (sec.compactRow ? 'bg-white p-1' : 'bg-white p-2') : 'bg-black/5'} ${img.wide && !sec.compactRow ? 'aspect-auto' : 'aspect-[4/3]'} flex items-center justify-center cursor-zoom-in relative`}
                         data-src={img.url}
                         data-caption={figText}
                         data-label={figLabel}
@@ -333,14 +400,14 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
                           class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                           loading="lazy"
                         />
-                        <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-mono pointer-events-none">
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-black/70 text-white text-[9px] font-mono pointer-events-none">
                           Zoom ⤢
                         </span>
                       </button>
                       {img.caption && (
-                        <figcaption class="text-[11px] text-theme-text-muted leading-relaxed font-sans px-0.5">
+                        <figcaption class={`${sec.compactRow ? 'text-[10px] leading-snug' : 'text-[11px] leading-relaxed'} text-theme-text-muted font-sans px-0.5`}>
                           {figLabel && (
-                            <span class="font-mono text-[10px] text-theme-rose uppercase font-bold mr-1.5">
+                            <span class="font-mono text-[9px] text-theme-rose uppercase font-bold mr-1">
                               {figLabel}:
                             </span>
                           )}
@@ -378,7 +445,20 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
               ))}
             </div>
 
-            <div class="pt-4 border-t border-theme-border">
+            <div class="pt-4 border-t border-theme-border space-y-2.5">
+              {project.techReport && (
+                <a
+                  href={project.techReport.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full text-center py-2.5 px-4 rounded-full border border-theme-celadon/40 bg-theme-celadon/10 text-theme-celadon hover:bg-theme-celadon hover:text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  <span>Open Tech Report PDF ↗</span>
+                </a>
+              )}
               <a
                 href={`mailto:izzahtn@gmail.com?subject=Regarding ${encodeURIComponent(project.title)}`}
                 class="w-full text-center py-2.5 px-4 rounded-full bg-theme-rose text-white text-xs font-semibold hover:bg-theme-rose-muted transition-colors shadow-sm inline-flex items-center justify-center gap-1.5"
@@ -394,6 +474,26 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
         </div>
       </div>
     </div>
+
+    <!-- Small Terms to Know Glossary at the bottom -->
+    {project.terms && project.terms.length > 0 && (
+      <section class="px-4 py-3 bg-theme-surface/70 border border-theme-border/80 rounded-lg space-y-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-[10px] font-mono font-bold text-theme-text-muted uppercase tracking-wider">
+            Terms to Know
+          </h2>
+          <span class="h-[1px] flex-1 bg-theme-border/60"></span>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 text-[10px] font-sans leading-snug">
+          {project.terms.map((item) => (
+            <div>
+              <dt class="inline font-semibold text-theme-text">{item.term}: </dt>
+              <dd class="inline text-theme-text-muted">{item.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
 
     <!-- Navigation between projects -->
     <div class="pt-10 border-t border-theme-border flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs">

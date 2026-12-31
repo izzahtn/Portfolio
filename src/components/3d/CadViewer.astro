@@ -45,7 +45,7 @@ const {
       Parsing SolidWorks CAD Assembly
     </div>
     <div class="font-sans text-xs text-theme-text-muted">
-      Loading geometry buffers, rotors, calipers & normal maps...
+      Loading geometry buffers, materials & textures...
     </div>
     <div class="mt-3 w-48 h-1 bg-theme-surface border border-theme-border rounded-full overflow-hidden">
       <div class="loading-progress-bar h-full bg-gradient-to-r from-theme-rose via-theme-copper to-theme-celadon transition-all duration-200" style="width: 25%;"></div>
@@ -233,16 +233,18 @@ const {
           try {
             this.modelGroup.add(gltf.scene);
 
-            // Permanently suppress uprights, hubs, shocks, and suspension geometry
-            gltf.scene.traverse((child) => {
-              const name = child.name || '';
-              if (!/pedal|brake|line|block|rotor|caliper|fitting|pad/i.test(name) && /upright|hub|shock|genesis|springasm|22000002|suspension.*geo|gearbox|casing/i.test(name)) {
-                child.visible = false;
-                child.traverse((descendant) => {
-                  descendant.visible = false;
-                });
-              }
-            });
+            // Permanently suppress uprights, hubs, shocks, and suspension geometry on the brake-lines assembly
+            if (modelPath.includes('brake-lines')) {
+              gltf.scene.traverse((child) => {
+                const name = child.name || '';
+                if (!/pedal|brake|line|block|rotor|caliper|fitting|pad/i.test(name) && /upright|hub|shock|genesis|springasm|22000002|suspension.*geo|gearbox|casing/i.test(name)) {
+                  child.visible = false;
+                  child.traverse((descendant) => {
+                    descendant.visible = false;
+                  });
+                }
+              });
+            }
 
             // Calculate bounding box across visible meshes
             const box = new THREE.Box3();
