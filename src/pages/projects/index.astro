@@ -34,11 +34,7 @@ import { projects } from '../../data/projects';
             <!-- Left Info Column -->
             <div class="lg:col-span-8 space-y-4">
               <div class="flex items-center gap-3">
-                <span class="font-editorial text-2xl font-bold text-theme-rose">
-                  Project {project.number}
-                </span>
-                <span class="w-8 h-[1px] bg-theme-border-strong"></span>
-                <span class="text-xs font-mono uppercase tracking-wider text-theme-text-muted">
+                <span class="text-xs font-mono uppercase tracking-wider text-theme-rose font-semibold">
                   {project.organization}
                 </span>
                 {project.has3dModel && (
@@ -63,7 +59,7 @@ import { projects } from '../../data/projects';
                   href={`/projects/${project.slug}`}
                   class="px-5 py-2.5 rounded-full bg-theme-rose text-white text-xs font-semibold hover:bg-theme-rose-muted transition-colors inline-flex items-center gap-2 shadow-sm"
                 >
-                  <span>Explore Project {project.number}</span>
+                  <span>View Project</span>
                   <span>→</span>
                 </a>
                 {project.has3dModel && (

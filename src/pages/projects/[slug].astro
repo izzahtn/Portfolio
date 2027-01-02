@@ -43,7 +43,7 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
       <div class="flex items-center gap-2 text-theme-text-muted">
         <a href="/projects" class="hover:text-theme-rose transition-colors">Engineering Projects</a>
         <span>/</span>
-        <span class="text-theme-text font-bold">Project {project.number}</span>
+        <span class="text-theme-text font-bold">{project.shortTitle}</span>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
         <span class="artisan-tag artisan-tag-rose">{project.organization}</span>
@@ -55,11 +55,11 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
     <!-- Hero Title Block (+ compact top-right PDF preview when available) -->
     <div class={project.techReport ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start' : 'space-y-4 max-w-4xl'}>
       <div class={project.techReport ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
-        <div class="flex items-center gap-3">
-          <span class="font-editorial text-3xl font-bold text-theme-rose">
-            Project {project.number}
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-editorial text-xl sm:text-2xl font-bold text-theme-rose">
+            {project.organization}
           </span>
-          <span class="w-12 h-[1px] bg-theme-border-strong"></span>
+          <span class="w-8 h-[1px] bg-theme-border-strong"></span>
           <span class="text-xs font-mono uppercase tracking-widest text-theme-celadon">
             {project.category}
           </span>
@@ -503,7 +503,7 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
             href={`/projects/${prevProject.slug}`}
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-theme-border bg-theme-surface hover:border-theme-rose text-theme-text transition-colors"
           >
-            <span>← Project {prevProject.number}:</span>
+            <span>←</span>
             <span class="font-bold text-theme-rose">{prevProject.shortTitle}</span>
           </a>
         )}
@@ -522,7 +522,6 @@ const isWhiteBg = project.slug === 'baja-rear-control-arms';
             href={`/projects/${nextProject.slug}`}
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-theme-border bg-theme-surface hover:border-theme-rose text-theme-text transition-colors"
           >
-            <span>Project {nextProject.number}:</span>
             <span class="font-bold text-theme-rose">{nextProject.shortTitle}</span>
             <span>→</span>
           </a>

@@ -102,7 +102,7 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Overview & Key Changes",
-        content: "Past cars ran into general issues such as thicker tubes and tight welding clearances. TG23 addresses these with a flat, straight-tube layout and a single crossbar aligned perpendicular to the shock axis—simplifying fabrication while cutting weight. Full design rationale and iterations are in the technical report below.",
+        content: "Last year's car ran into general issues such as thicker tubes and tight welding clearances. TG23 addresses these with a flat, straight-tube layout and a single crossbar aligned perpendicular to the shock axis—simplifying fabrication while cutting weight. Full design rationale and iterations are in the technical report above.",
         bulletPoints: [
           "Flat straight-tube geometry removes bending setups and simplifies welding.",
           "One-crossbar shock tabs (one bent, one straight flush-welded) align directly with the shock axis.",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       },
       {
         title: "ANSYS Structural FEA",
-        content: "Evaluated in ANSYS Mechanical across 6 dynamic load cases based on different car scenarios (Landing, Outboard Curbslam, Inboard Curbslam, Rear End, Tree Boom, and Tree Toast) using remote forces at the upright center and cylindrical supports at the inboard pivots. Check out the full technical report below if you are interested in the detailed results, stress plots, and weld modeling notes."
+        content: "Evaluated in ANSYS Mechanical across 6 dynamic load cases based on different car scenarios (Landing, Outboard Curbslam, Inboard Curbslam, Rear End, Tree Boom, and Tree Toast) using remote forces at the upright center and cylindrical supports at the inboard pivots. Check out the full technical report above if you are interested in the detailed results, stress plots, and weld modeling notes."
       }
     ]
   },
